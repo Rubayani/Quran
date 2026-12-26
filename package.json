@@ -1,0 +1,13 @@
+{
+  "name": "quran-halaqah-spa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "منصة إدارة حلقة تحفيظ القرآن الكريم (SPA + Cloudflare Pages Functions + D1)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev public --port 8788",
+    "db:migrate:local": "wrangler d1 migrations apply quran-halaqah-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply quran-halaqah-db --remote",
+    "deploy": "wrangler pages deploy public --project-name quran"
+  }
+}

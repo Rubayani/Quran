@@ -1,0 +1,17 @@
+name = "quran"
+compatibility_date = "2026-12-12"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "quran-halaqah-db"
+database_id = "705e2371-91be-49e1-9048-3865d2c1c7a3"
+migrations_dir = "migrations"
+
+[env.production]
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "quran-halaqah-db"
+database_id = "705e2371-91be-49e1-9048-3865d2c1c7a3"
+migrations_dir = "migrations"
