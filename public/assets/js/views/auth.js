@@ -16,7 +16,8 @@ export function renderAuthScreen(root, { needsSetup, onAuthenticated }) {
         </div>
 
         <div style="margin:36px 0;">
-          <p class="auth-verse-big">﴿ خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ ﴾</p>
+          <p class="auth-verse-big">« خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ »</p>
+          <p style="margin:-10px 0 18px;font-size:12.5px;color:#ebd09d;opacity:.85;">حديث شريف — رواه البخاري</p>
           <p style="margin:0;font-size:15px;line-height:1.8;opacity:.88;max-width:440px;">
             دفتر متابعة متكامل لمعلم الحلقة؛ لتسجيل الطلاب، رصد الحضور والغياب، متابعة الحفظ والمراجعة اليومية عبر السور الـ 114، وإرسال تقارير فورية لأولياء الأمور.
           </p>
