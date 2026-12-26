@@ -1425,6 +1425,17 @@ a {
 }
 
 @media (max-width: 540px) {
+  .topbar-date {
+    display: none;
+  }
+
+  .topbar-title {
+    font-size: 16.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .form-grid-2,
   .form-grid-3 {
     grid-template-columns: 1fr;

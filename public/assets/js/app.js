@@ -35,7 +35,8 @@ const state = {
   teacher: null,
   today: todayLocalStr(),
   sessionDate: null,
-  route: 'session'
+  route: 'session',
+  renderSeq: 0
 };
 
 const root = document.getElementById('app');
@@ -80,10 +81,10 @@ const ctx = {
     if (!VIEW_RENDERERS[route]) route = 'session';
     state.route = route;
     if (window.location.hash !== `#${route}`) {
-      window.location.hash = `#${route}`;
-    } else {
-      renderCurrentRoute();
+      history.pushState(null, '', `#${route}`);
     }
+    window.scrollTo(0, 0);
+    renderCurrentRoute();
   },
   openStudentModal(student, onSaved) {
     openStudentFormModal(student, onSaved);
@@ -203,6 +204,7 @@ async function renderCurrentRoute() {
   const container = document.getElementById('view-container');
   if (!container) return;
 
+  const seq = ++state.renderSeq;
   const activeMeta = NAV_ITEMS.find((n) => n.id === state.route) || NAV_ITEMS[0];
   const titleEl = document.getElementById('topbar-title');
   if (titleEl) titleEl.textContent = activeMeta.label;
@@ -212,25 +214,38 @@ async function renderCurrentRoute() {
   });
 
   const renderer = VIEW_RENDERERS[state.route] || renderSessionView;
-  await renderer(container, ctx);
+  // Mount into an isolated host and only attach if this navigation is still latest
+  const host = document.createElement('div');
+  host.style.display = 'contents';
+  container.replaceChildren(host);
+  await renderer(host, ctx);
+  if (seq !== state.renderSeq && host.isConnected) {
+    host.remove();
+  }
 }
 
 function handleAuthenticated(teacher, serverToday) {
   state.teacher = teacher;
   if (serverToday) state.today = serverToday;
   state.route = getRouteFromHash();
+  if (window.location.hash !== `#${state.route}`) {
+    history.replaceState(null, '', `#${state.route}`);
+  }
   renderShell();
   renderCurrentRoute();
 }
 
-window.addEventListener('hashchange', () => {
+function syncRouteFromHistory() {
   if (!state.teacher) return;
   const next = getRouteFromHash();
   if (next !== state.route) {
     state.route = next;
     renderCurrentRoute();
   }
-});
+}
+
+window.addEventListener('hashchange', syncRouteFromHistory);
+window.addEventListener('popstate', syncRouteFromHistory);
 
 setUnauthorizedHandler(() => {
   state.teacher = null;
